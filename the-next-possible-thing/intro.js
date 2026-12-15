@@ -27,6 +27,7 @@
     overlay.style.setProperty("--intro-word-time", `${WORD_TIME}ms`);
     overlay.style.setProperty("--intro-duration", `${WORDS.length * WORD_TIME}ms`);
     overlay.dataset.podcastIntro = "";
+    overlay.tabIndex = -1;
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-labelledby", "tnpt-intro-brand");
@@ -42,7 +43,8 @@
     skip.type = "button";
     skip.className = "tnpt-intro__skip";
     skip.dataset.introSkip = "";
-    skip.textContent = staticIntro ? "Enter site" : "Skip intro";
+    skip.textContent = "Enter site";
+    skip.hidden = !staticIntro;
     top.append(brand, skip);
 
     const description = document.createElement("p");
@@ -50,7 +52,7 @@
     description.id = "tnpt-intro-description";
     description.textContent = staticIntro
       ? `${WORDS.join(" ")} Select Enter site when you are ready.`
-      : "A short introduction to the podcast. You can skip it at any time.";
+      : `${WORDS.join(" ")} The site opens automatically. Press Escape to enter sooner.`;
     const words = document.createElement("div");
     words.className = "tnpt-intro__words";
     words.setAttribute("aria-hidden", "true");
@@ -140,7 +142,7 @@
       if (state.restoreFocus && prior instanceof HTMLElement && prior.isConnected && prior !== document.body && prior !== document.documentElement && !prior.closest("[inert]") && prior.getClientRects().length) {
         prior.focus({ preventScroll: true });
       } else if (state.restoreFocus && focusWasInIntro && document.visibilityState !== "hidden") {
-        // Removing the focused Skip button must not leave keyboard users at the end of the page.
+        // Return focus to the page when the introduction closes.
         let destination = null;
         try { destination = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { /* Use the main content below. */ }
         if (!(destination instanceof HTMLElement)) destination = document.querySelector("main") || document.body;
@@ -192,7 +194,9 @@
       overlay.classList.remove("is-leaving");
       overlay.classList.add("is-static");
       skip.textContent = "Enter site";
+      skip.hidden = false;
       description.textContent = `${WORDS.join(" ")} Select Enter site when you are ready.`;
+      skip.focus({ preventScroll: true });
       resumeClock();
     }
 
@@ -226,7 +230,7 @@
       } else if (typeof motionPreference.addListener === "function") {
         motionPreference.addListener(onMotionChange);
       }
-      skip.focus({ preventScroll: true });
+      (staticIntro ? skip : overlay).focus({ preventScroll: true });
       if (document.visibilityState === "hidden") pauseClock();
       else resumeClock();
     } catch {
