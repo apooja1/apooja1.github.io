@@ -1,0 +1,42 @@
+:root{color-scheme:dark;--ink:#f3f2ee;--muted:#b4b8c4;--blue:#96acff;--pale:#191f30;--line:#2d313b;--white:#090a0c}
+::selection{background:#9aaeff;color:#0b1020}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#b1c1ff}
+.skip-link{background:#f3f2ee;color:#111318}
+.site-header{background:rgba(9,10,12,.95);border-color:var(--line)}
+.button-blue{background:#3354e6;color:#fff}
+.button-blue:hover{background:#4263ef}
+.button-dark{background:#f3f2ee;color:#111318;border-color:#f3f2ee}
+.button-dark:hover{background:#dce1ed;border-color:#dce1ed}
+.hero-portrait{color:#1b1d24;background:#faf9f5;border-color:#d9d9d4;box-shadow:0 22px 60px #0009}
+.hero-portrait .portrait-label,.hero-portrait .portrait-note{color:#585d69}
+.hero-topics{color:#bfc5d3}
+.section-conversations{background:#0e1014;border-color:var(--line)}
+.conversation-card{background:#17191f;border-color:#343946}
+.card-number{border-color:#566079;color:#a9b9df}
+.theme-milestones{background:#2847d0;border-color:#5873f0;color:#fff}
+.theme-milestones .card-art{color:#f3f5ff}
+.theme-milestones .card-number{color:#f3f5ff;border-color:#ffffff70}
+.theme-milestones>p{color:#f0f3ff}
+.theme-milestones circle[fill="#244deb"]{fill:#2847d0}
+.theme-research rect[fill="#edf1ff"]{fill:#24304d}
+.theme-research rect[fill="white"]{fill:#191f30}
+.theme-world{background:#1a1b1e}
+.theme-world circle[fill="white"]{fill:#1a1b1e}
+.theme-possibility{background:#171f33;border-color:#354260}
+.theme-possibility circle[fill="white"]{fill:#222e4a}
+.section-pitch{background:#101520;border-block:1px solid #2c3547;color:var(--ink)}
+.pitch-copy>.eyebrow{color:#b6c6ff}
+.pitch-copy h2>span{color:var(--blue)}
+.pitch-intro{color:#d1d6e2}
+.pitch-self{color:#b3bfd8}
+.pitch-form{background:#191d26;border:1px solid #3b4354;border-radius:12px}
+.field input,.field textarea{background:#0d1016;border-color:#6b7589;color:var(--ink);caret-color:#bdcbff}
+.field input::placeholder,.field textarea::placeholder{color:#a4acbd}
+.form-status{color:#b2c6ff}
+.site-footer{background:#090a0c}
+dialog{background:#191d26;border-color:#555f75;box-shadow:0 28px 100px #000b}
+dialog::backdrop{background:#000b}
+.email-copy button{background:#252f46;border-color:#52617d;color:#bed0ff}
+.menu-toggle{background:#171a21;border-color:#515866}
+@media(max-width:760px){.site-nav{background:#101318;border-color:#353c4a;box-shadow:0 16px 24px #0005}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-portrait:hover{box-shadow:0 26px 66px #000b}.conversation-card:hover{border-color:#697da9;box-shadow:0 18px 40px #0004}.theme-milestones:hover{border-color:#b4c3ff;box-shadow:0 18px 40px #0005}}
