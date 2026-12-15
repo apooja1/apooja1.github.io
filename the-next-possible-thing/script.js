@@ -63,44 +63,105 @@
     } catch { status.textContent = "You can select and copy the email address above."; }
   });
 
+  const pitchEmail = "algikarpooja@gmail.com";
+  const pitchEndpoint = `https://formsubmit.co/ajax/${pitchEmail}`;
   const form = document.querySelector("#pitch-form");
   const draftReady = document.querySelector("#draft-ready");
   const pitchStatus = document.querySelector("#pitch-status");
   const emailLink = document.querySelector("#pitch-email-link");
+  const submitButton = form.querySelector('[type="submit"]');
+  const pitchFields = [...form.querySelectorAll("input,textarea")];
   let preparedPitch = "";
-  form.addEventListener("submit", event => {
+  let submittingPitch = false;
+
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (submittingPitch || !form.reportValidity()) return;
     const data = new FormData(form);
+    if (String(data.get("_honey") || "").trim()) return;
     const name = String(data.get("guestName") || "").trim();
     const story = String(data.get("guestStory") || "").trim();
     const yourName = String(data.get("yourName") || "").trim();
+    const replyEmail = String(data.get("email") || "").trim();
     const link = String(data.get("guestLink") || "").trim();
     const guestField = document.querySelector("#guest-name");
     const storyField = document.querySelector("#guest-story");
     guestField.setCustomValidity(name ? "" : "Please enter the guest’s name.");
     storyField.setCustomValidity(story.length >= 10 ? "" : "Please share a little about the guest’s story.");
     if (!form.reportValidity()) return;
-    const subject = `Guest pitch: ${name} | The Next Possible Thing`;
-    const body = `Hi Dr. Pooja,\n\nI’d love to suggest a guest for The Next Possible Thing.\n\nGuest: ${name}\n${link ? `Company or profile: ${link}\n` : ""}\nTheir story:\n${story}\n\n${yourName ? `Best,\n${yourName}` : "Best,"}`;
-    preparedPitch = `To: ${email}\nSubject: ${subject}\n\n${body}`;
-    emailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    draftReady.hidden = false;
-    pitchStatus.textContent = "Your draft is ready. Open it in your email app, or copy the pitch below. Nothing has been sent.";
-    emailLink.focus();
+
+    const subject = `Guest pitch: ${name.replace(/[\r\n]+/g, " ")} | The Next Possible Thing`;
+    const body = `Hi Dr. Pooja,\n\nI’d love to suggest a guest for The Next Possible Thing.\n\nGuest: ${name}\n${link ? `Company or profile: ${link}\n` : ""}\nTheir story:\n${story}\n\n${yourName ? `Best,\n${yourName}` : "Best,"}${replyEmail ? `\n${replyEmail}` : ""}`;
+    preparedPitch = `To: ${pitchEmail}\nSubject: ${subject}\n\n${body}`;
+    emailLink.href = `mailto:${pitchEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const payload = {
+      _subject: subject,
+      _template: "table",
+      _url: "https://apooja1.github.io/the-next-possible-thing/",
+      "Guest name": name,
+      "Guest story": story,
+      ...(yourName ? { "Submitted by": yourName } : {}),
+      ...(link ? { "Company or profile": link } : {}),
+      ...(replyEmail ? { email: replyEmail } : {})
+    };
+
+    submittingPitch = true;
+    draftReady.hidden = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending…";
+    form.setAttribute("aria-busy", "true");
+    pitchStatus.textContent = "Sending your pitch…";
+    const disabledStates = pitchFields.map(field => ({ field, disabled: field.disabled }));
+    pitchFields.forEach(field => { field.disabled = true; });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const response = await fetch(pitchEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "omit",
+        signal: controller.signal,
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => null);
+      const message = typeof result?.message === "string" ? result.message : "";
+      const setupPending = /activat|confirm.{0,30}email|verif.{0,30}email/i.test(message);
+      const accepted = result?.success === true || result?.success === "true";
+      if (!response.ok || !accepted || setupPending) {
+        throw new Error(message || `Email service returned status ${response.status}.`);
+      }
+      form.reset();
+      preparedPitch = "";
+      pitchStatus.textContent = "Your pitch was submitted. Thank you for sharing the story!";
+    } catch (error) {
+      console.warn("Guest-pitch submission:", error instanceof Error ? error.message : "Unconfirmed response");
+      pitchStatus.textContent = "We couldn’t confirm your submission. Your details are still here. Try again, or send your pitch by email below.";
+      draftReady.hidden = false;
+    } finally {
+      window.clearTimeout(timeout);
+      disabledStates.forEach(({ field, disabled }) => { field.disabled = disabled; });
+      submittingPitch = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Send guest pitch";
+      form.removeAttribute("aria-busy");
+    }
   });
-  form.querySelectorAll("input,textarea").forEach(field => field.addEventListener("input", () => {
+
+  pitchFields.forEach(field => field.addEventListener("input", () => {
     field.setCustomValidity("");
-    if (!draftReady.hidden) {
+    if (!submittingPitch) {
       draftReady.hidden = true;
-      pitchStatus.textContent = "You’ve updated your details. Prepare the pitch again when you’re ready.";
+      pitchStatus.textContent = "";
     }
   }));
   document.querySelector("#copy-pitch").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(preparedPitch);
-      pitchStatus.textContent = "Pitch copied. Paste it into an email to apooja19@vt.edu when you’re ready.";
-    } catch { pitchStatus.textContent = "Use ‘Open your email draft’ above, or email the details to apooja19@vt.edu."; }
+      pitchStatus.textContent = `Pitch copied. Paste it into an email to ${pitchEmail}.`;
+    } catch {
+      pitchStatus.textContent = `Use ‘Send by email instead’ above, or email your details to ${pitchEmail}.`;
+    }
   });
   document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 })();

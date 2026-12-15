@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./dark.css?v=4">
   <link rel="stylesheet" href="./intro.css?v=3">
   <script src="./intro.js?v=4" defer></script>
-  <script src="./script.js?v=2" defer></script>
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -111,17 +111,22 @@
     <section class="section section-pitch" id="pitch" aria-labelledby="pitch-title">
       <div class="container pitch-layout">
         <div class="pitch-copy"><p class="eyebrow">There’s always another story</p><h2 id="pitch-title">Pitch a guest<span>.</span></h2><p class="pitch-intro">Building something you care about, or know someone who is? Let’s hear the story behind it.</p><p class="pitch-self">You can pitch yourself, too.</p></div>
-        <form class="pitch-form" id="pitch-form">
+        <form class="pitch-form" id="pitch-form" action="https://formsubmit.co/algikarpooja@gmail.com" method="post">
+          <input type="hidden" name="_subject" value="Guest pitch | The Next Possible Thing">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_url" value="https://apooja1.github.io/the-next-possible-thing/">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <h3>A story worth sharing.</h3>
           <p class="form-intro">A few details to get the conversation started.</p>
           <div class="form-row"><div class="field"><label for="your-name">Your name <span>(optional)</span></label><input id="your-name" name="yourName" autocomplete="name" maxlength="100" placeholder="Your name"></div><div class="field"><label for="guest-name">Guest’s name</label><input id="guest-name" name="guestName" required maxlength="100" placeholder="Who should we meet?"></div></div>
+          <div class="field"><label for="your-email">Your email <span>(optional, so Pooja can reply)</span></label><input id="your-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></div>
           <div class="field"><label for="guest-link">Company or profile link <span>(optional)</span></label><input id="guest-link" name="guestLink" maxlength="240" placeholder="A website or public profile"></div>
           <div class="field"><label for="guest-story">The story worth sharing</label><textarea id="guest-story" name="guestStory" required minlength="10" maxlength="1800" rows="4" placeholder="The leap, the unexpected turn, the thing we should ask about…"></textarea></div>
-          <button class="button button-blue form-submit" type="submit">Prepare guest pitch</button>
-          <p class="form-note">Prepares an email draft. Open it in your email app to send.</p>
+          <button class="button button-blue form-submit" type="submit">Send guest pitch</button>
+          <p class="form-note">Send your suggestion directly to Pooja.</p>
           <p class="form-status" id="pitch-status" role="status"></p>
-          <div class="draft-ready" id="draft-ready" hidden><a id="pitch-email-link" class="text-link" href="mailto:apooja19@vt.edu">Open your email draft</a><button class="text-link" id="copy-pitch" type="button">Copy pitch</button></div>
-          <noscript><style>.pitch-form .field,.pitch-form .form-submit,.pitch-form .form-note{display:none}</style><p>Email your guest pitch to <a href="mailto:apooja19@vt.edu?subject=A%20guest%20pitch%20for%20The%20Next%20Possible%20Thing">apooja19@vt.edu</a>.</p></noscript>
+          <div class="draft-ready" id="draft-ready" hidden><a id="pitch-email-link" class="text-link" href="mailto:algikarpooja@gmail.com">Send by email instead</a><button class="text-link" id="copy-pitch" type="button">Copy pitch</button></div>
+          <noscript><p class="form-note">You’ll continue to our form service to send your pitch. You can also email <a class="text-link" href="mailto:algikarpooja@gmail.com?subject=A%20guest%20pitch%20for%20The%20Next%20Possible%20Thing">algikarpooja@gmail.com</a>.</p></noscript>
         </form>
       </div>
     </section>
