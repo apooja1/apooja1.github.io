@@ -82,7 +82,7 @@
     storyField.setCustomValidity(story.length >= 10 ? "" : "Please share a little about the guest’s story.");
     if (!form.reportValidity()) return;
     const subject = `Guest pitch: ${name} | The Next Possible Thing`;
-    const body = `Hi Pooja,\n\nI’d love to suggest a guest for The Next Possible Thing.\n\nGuest: ${name}\n${link ? `Company or profile: ${link}\n` : ""}\nTheir story:\n${story}\n\n${yourName ? `Best,\n${yourName}` : "Best,"}`;
+    const body = `Hi Dr. Pooja,\n\nI’d love to suggest a guest for The Next Possible Thing.\n\nGuest: ${name}\n${link ? `Company or profile: ${link}\n` : ""}\nTheir story:\n${story}\n\n${yourName ? `Best,\n${yourName}` : "Best,"}`;
     preparedPitch = `To: ${email}\nSubject: ${subject}\n\n${body}`;
     emailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     draftReady.hidden = false;

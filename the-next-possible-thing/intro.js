@@ -40,7 +40,7 @@
     brand.id = "tnpt-intro-brand";
     const mark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     mark.setAttribute("class", "tnpt-intro__mark");
-    mark.setAttribute("viewBox", "0 0 48 48");
+    mark.setAttribute("viewBox", "0 0 64 64");
     mark.setAttribute("aria-hidden", "true");
     mark.setAttribute("focusable", "false");
     const spark = document.createElementNS("http://www.w3.org/2000/svg", "use");
