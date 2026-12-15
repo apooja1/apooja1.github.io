@@ -38,7 +38,17 @@
     const brand = document.createElement("p");
     brand.className = "tnpt-intro__brand";
     brand.id = "tnpt-intro-brand";
-    brand.textContent = "The Next Possible Thing";
+    const mark = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    mark.setAttribute("class", "tnpt-intro__mark");
+    mark.setAttribute("viewBox", "0 0 48 48");
+    mark.setAttribute("aria-hidden", "true");
+    mark.setAttribute("focusable", "false");
+    const spark = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    spark.setAttribute("href", "#spark");
+    mark.append(spark);
+    const brandName = document.createElement("span");
+    brandName.textContent = "The Next Possible Thing";
+    brand.append(mark, brandName);
     const skip = document.createElement("button");
     skip.type = "button";
     skip.className = "tnpt-intro__skip";
