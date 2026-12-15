@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+  <title>The Next Possible Thing blue dimensional asterisk</title>
+  <desc>The original eight-ray asterisk with a shallow 2.5-unit extrusion, beveled face, and soft neutral shadow.</desc>
+  <defs>
+    <path id="rays" d="M24 3v42M3 24h42M9.2 9.2l29.6 29.6M9.2 38.8 38.8 9.2" fill="none" stroke-width="6.5" stroke-linecap="butt"/>
+    <linearGradient id="face" x1="7" y1="5" x2="42" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e5edff"/>
+      <stop offset=".34" stop-color="#b6caff"/>
+      <stop offset=".67" stop-color="#94aff6"/>
+      <stop offset="1" stop-color="#6986d8"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="9" y1="8" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#607cc8"/>
+      <stop offset=".5" stop-color="#3c58a4"/>
+      <stop offset="1" stop-color="#263c78"/>
+    </linearGradient>
+    <mask id="upper-bevel" x="0" y="0" width="52" height="52" maskUnits="userSpaceOnUse" mask-type="luminance">
+      <use href="#rays" stroke="#fff"/>
+      <use href="#rays" stroke="#000" transform="translate(.8 .8)"/>
+    </mask>
+    <mask id="lower-bevel" x="0" y="0" width="52" height="52" maskUnits="userSpaceOnUse" mask-type="luminance">
+      <use href="#rays" stroke="#fff"/>
+      <use href="#rays" stroke="#000" transform="translate(-.8 -.8)"/>
+    </mask>
+    <filter id="shadow" x="-8" y="-8" width="68" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx=".2" dy="1.25" stdDeviation=".8" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <g stroke="url(#edge)">
+      <use href="#rays" transform="translate(2.5 2.5)"/>
+      <use href="#rays" transform="translate(2 2)"/>
+      <use href="#rays" transform="translate(1.5 1.5)"/>
+      <use href="#rays" transform="translate(1 1)"/>
+      <use href="#rays" transform="translate(.5 .5)"/>
+    </g>
+    <use href="#rays" stroke="url(#face)"/>
+    <rect width="52" height="52" fill="#fbfdff" opacity=".78" mask="url(#upper-bevel)"/>
+    <rect width="52" height="52" fill="#405caa" opacity=".64" mask="url(#lower-bevel)"/>
+  </g>
+</svg>
