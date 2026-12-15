@@ -3,6 +3,7 @@
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#b1c1ff}
 .skip-link{background:#f3f2ee;color:#111318}
 .site-header{background:rgba(9,10,12,.95);border-color:var(--line)}
+.site-header .brand-mark,.site-footer .brand-mark{filter:drop-shadow(0 2px 5px rgba(150,172,255,.16))}
 .button-blue{background:#3354e6;color:#fff}
 .button-blue:hover{background:#4263ef}
 .button-dark{background:#f3f2ee;color:#111318;border-color:#f3f2ee}
