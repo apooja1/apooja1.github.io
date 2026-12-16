@@ -115,6 +115,7 @@
     pitchFields.forEach(field => { field.disabled = true; });
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20000);
+    let failureKind = "unknown";
 
     try {
       const response = await fetch(pitchEndpoint, {
@@ -124,19 +125,44 @@
         signal: controller.signal,
         body: JSON.stringify(payload)
       });
-      const result = await response.json().catch(() => null);
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (error) {
+        if (controller.signal.aborted) throw error;
+      }
       const message = typeof result?.message === "string" ? result.message : "";
       const setupPending = /activat|confirm.{0,30}email|verif.{0,30}email/i.test(message);
       const accepted = result?.success === true || result?.success === "true";
-      if (!response.ok || !accepted || setupPending) {
+      if (!response.ok) {
+        failureKind = response.status >= 500 || response.status === 429 ? "unavailable" : "rejected";
         throw new Error(message || `Email service returned status ${response.status}.`);
+      }
+      if (setupPending) {
+        failureKind = "activation";
+        throw new Error(message);
+      }
+      if (!result || !accepted) {
+        failureKind = result ? "rejected" : "invalidResponse";
+        throw new Error(message || "The email service did not confirm acceptance.");
       }
       form.reset();
       preparedPitch = "";
       pitchStatus.textContent = "Your pitch was submitted. Thank you for sharing the story!";
     } catch (error) {
-      console.warn("Guest-pitch submission:", error instanceof Error ? error.message : "Unconfirmed response");
-      pitchStatus.textContent = "We couldn’t confirm your submission. Your details are still here. Try again, or send your pitch by email below.";
+      const reason = controller.signal.aborted ? "timeout"
+        : failureKind === "unknown" && error instanceof TypeError ? "network" : failureKind;
+      const failureMessages = {
+        activation: "Automatic delivery is awaiting email confirmation. Your pitch has not been confirmed as delivered. Please send it by email below.",
+        timeout: "The email service took too long to respond. Delivery is unconfirmed; your details are still here. You can send your pitch by email below.",
+        network: "We couldn’t reach the email service. Your details are still here. Please send your pitch by email below.",
+        unavailable: "The email service is temporarily unavailable. Delivery is unconfirmed; your details are still here. Please send your pitch by email below.",
+        rejected: "The email service did not accept your pitch. Your details are still here. Please send your pitch by email below.",
+        invalidResponse: "The email service returned an unexpected response. Delivery is unconfirmed; your details are still here. Please send your pitch by email below.",
+        unknown: "We couldn’t confirm delivery. Your details are still here. Please send your pitch by email below."
+      };
+      console.warn(`Guest-pitch submission (${reason}):`, error instanceof Error ? error.message : "Unconfirmed response");
+      pitchStatus.textContent = failureMessages[reason];
       draftReady.hidden = false;
     } finally {
       window.clearTimeout(timeout);
